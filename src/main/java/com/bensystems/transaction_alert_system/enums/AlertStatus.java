@@ -1,5 +1,5 @@
 package com.bensystems.transaction_alert_system.enums;
 
-enum AlertStatus {
+public enum AlertStatus {
     OPEN, INVESTIGATING, RESOLVED, FALSE_POSITIVE, ESCALATED
 }

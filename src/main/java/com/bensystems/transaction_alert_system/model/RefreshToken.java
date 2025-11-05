@@ -1,5 +1,6 @@
 package com.bensystems.transaction_alert_system.model;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

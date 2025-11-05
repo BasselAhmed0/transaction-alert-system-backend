@@ -1,22 +1,22 @@
 package com.bensystems.transaction_alert_system.model;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.PreUpdate;
-import jakarta.persistence.SequenceGenerator;
+import com.bensystems.transaction_alert_system.enums.Role;
+
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 
+@Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Table(name = "system_user") // "user" is a reserved keyword in many DBs
 public class User {
 
     @Id
@@ -27,23 +27,19 @@ public class User {
     @Column(nullable = false, length = 50, unique = true)
     private String username;
 
-
     @Column(nullable = false, length = 255)
     private String password;
-
 
     @Column(nullable = false, length = 100, unique = true)
     private String email;
 
-
     @Column(name = "full_name", nullable = false, length = 100)
     private String fullName;
 
-    // @Enumerated(EnumType.STRING)
-    // @Column(nullable = false)
-    // private Role role;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
 
-    // 7️⃣ Account status flags
     @Column(name = "is_active", nullable = false)
     private Boolean isActive = true;
 
@@ -53,17 +49,28 @@ public class User {
     @Column(name = "account_locked", nullable = false)
     private Boolean accountLocked = false;
 
-    // 8️⃣ Lock time (nullable)
     private LocalDateTime lockTime;
 
-    // 9️⃣ Timestamps
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    // ✳️ JPA lifecycle hooks
+    // === Relationships ===
+    @OneToMany(mappedBy = "createdBy", cascade = CascadeType.ALL, orphanRemoval = false)
+    private List<Transaction> transactions = new ArrayList<>();
+
+    @OneToMany(mappedBy = "assignedTo", cascade = CascadeType.ALL, orphanRemoval = false)
+    private List<Alert> assignedAlerts = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = false)
+    private List<AuditLog> auditLogs = new ArrayList<>();
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private RefreshToken refreshToken;
+
+    // === Lifecycle hooks ===
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
