@@ -1,9 +1,13 @@
+<!-- markdownlint-disable -->
+
 # Financial Transaction Monitoring System (FTMS)
+
 ## Complete Project Documentation
 
 ---
 
 ## 📋 Table of Contents
+
 1. [Project Overview](#project-overview)
 2. [Business Requirements](#business-requirements)
 3. [System Architecture](#system-architecture)
@@ -21,15 +25,18 @@
 ## 🎯 Project Overview
 
 ### What is FTMS?
+
 The Financial Transaction Monitoring System is a **RegTech (Regulatory Technology)** application designed to help financial institutions monitor, analyze, and flag suspicious financial transactions in real-time. This system assists compliance officers in detecting potential fraud, money laundering, and other financial crimes.
 
 ### Business Problem It Solves
+
 - **Manual Monitoring is Slow**: Financial institutions process thousands of transactions daily
 - **Compliance Requirements**: Banks must comply with AML (Anti-Money Laundering) regulations
 - **Fraud Prevention**: Early detection of suspicious patterns prevents financial losses
 - **Risk Management**: Categorizing and prioritizing high-risk transactions
 
 ### Target Users
+
 1. **Compliance Officers**: Monitor and investigate flagged transactions
 2. **System Administrators**: Manage users and configure alert rules
 3. **Auditors**: Review transaction history and compliance reports
@@ -42,12 +49,14 @@ The Financial Transaction Monitoring System is a **RegTech (Regulatory Technolog
 ### Functional Requirements
 
 #### 1. Transaction Management
+
 - Record all financial transactions with complete details
 - Support multiple transaction types (transfer, deposit, withdrawal, payment)
 - Track transaction status (pending, completed, failed, flagged)
 - Maintain complete transaction history
 
 #### 2. Alert System
+
 - Automatic detection of suspicious transactions
 - Real-time alert generation
 - Alert prioritization (low, medium, high, critical)
@@ -55,12 +64,14 @@ The Financial Transaction Monitoring System is a **RegTech (Regulatory Technolog
 - Alert investigation workflow
 
 #### 3. User Management
+
 - Multi-role user system
 - Secure authentication and authorization
 - User activity logging
 - Password management
 
 #### 4. Reporting & Analytics
+
 - Transaction volume reports
 - Alert statistics
 - Trend analysis
@@ -68,6 +79,7 @@ The Financial Transaction Monitoring System is a **RegTech (Regulatory Technolog
 - Export functionality (PDF, Excel)
 
 #### 5. Dashboard
+
 - Real-time transaction monitoring
 - Alert overview
 - Key performance indicators (KPIs)
@@ -101,6 +113,7 @@ The Financial Transaction Monitoring System is a **RegTech (Regulatory Technolog
 ## 🏗️ System Architecture
 
 ### Architecture Pattern
+
 **Three-Tier Architecture**
 
 ```
@@ -178,6 +191,7 @@ Backend Components:
 ## 💻 Technical Stack
 
 ### Backend (Spring Boot)
+
 | Technology | Version | Purpose |
 |------------|---------|---------|
 | Java | 17 | Programming Language |
@@ -192,6 +206,7 @@ Backend Components:
 | Maven | 3.9.x | Build Tool |
 
 ### Frontend (Angular)
+
 | Technology | Version | Purpose |
 |------------|---------|---------|
 | Angular | 17/18 | Frontend Framework |
@@ -203,6 +218,7 @@ Backend Components:
 | NgRx (Optional) | 17.x | State Management |
 
 ### Development Tools
+
 - **IDE**: IntelliJ IDEA / VS Code
 - **API Testing**: Postman / Swagger
 - **Version Control**: Git / GitHub
@@ -256,6 +272,9 @@ Backend Components:
 │ FK: created_by_id           BIGINT          │
 │     created_at              TIMESTAMP NOT NULL │
 └─────────────────────────────────────────────┘
+
+
+---
           │
           │ 1:N
           ↓
@@ -337,10 +356,19 @@ Backend Components:
 ```
 
 ---
+---
+
+Naming conventions and schema alignment
+
+- Tables: plural snake_case (users, transactions, alerts, audit_logs, refresh_tokens, alert_rules, transaction_patterns)
+- Columns: snake_case with explicit mappings in entities
+- Enums stored as VARCHAR via @Enumerated(EnumType.STRING)
+- Reserved words: avoid table name "user"; using "users" instead
 
 ## 📊 Complete Table Schemas with All Data Types
 
 ### 1. Users Table - Complete Schema
+
 ```sql
 CREATE TABLE users (
     -- Primary Key
@@ -386,6 +414,7 @@ CREATE TRIGGER update_users_updated_at BEFORE UPDATE
 ```
 
 **PostgreSQL Data Type Explanation:**
+
 - `BIGSERIAL` - Auto-incrementing BIGINT (replaces AUTO_INCREMENT)
 - `VARCHAR(50)` - Variable length string, max 50 characters
 - `VARCHAR(255)` - For BCrypt hashed passwords (60 chars + future-proofing)
@@ -397,6 +426,7 @@ CREATE TRIGGER update_users_updated_at BEFORE UPDATE
 ---
 
 ### 2. Transactions Table - Complete Schema
+
 ```sql
 CREATE TABLE transactions (
     -- Primary Key
@@ -449,6 +479,7 @@ CREATE INDEX idx_transactions_composite_search ON transactions(status, transacti
 ```
 
 **PostgreSQL Data Type Explanation:**
+
 - `NUMERIC(15, 2)` - Fixed-point number (PostgreSQL equivalent of DECIMAL)
   - Max value: 9,999,999,999,999.99 (13 digits before decimal)
   - Perfect for financial calculations (no rounding errors)
@@ -458,6 +489,7 @@ CREATE INDEX idx_transactions_composite_search ON transactions(status, transacti
 ---
 
 ### 3. Alerts Table - Complete Schema
+
 ```sql
 CREATE TABLE alerts (
     -- Primary Key
@@ -505,6 +537,7 @@ CREATE TRIGGER update_alerts_updated_at BEFORE UPDATE
 ---
 
 ### 4. Audit Logs Table - Complete Schema
+
 ```sql
 CREATE TABLE audit_logs (
     -- Primary Key
@@ -542,6 +575,7 @@ CREATE INDEX idx_audit_logs_composite_audit ON audit_logs(user_id, action, creat
 ```
 
 **PostgreSQL Data Type Explanation:**
+
 - `INET` - Native IP address type in PostgreSQL
   - Automatically handles both IPv4 and IPv6
   - More efficient than VARCHAR
@@ -550,6 +584,7 @@ CREATE INDEX idx_audit_logs_composite_audit ON audit_logs(user_id, action, creat
 ---
 
 ### 5. Refresh Tokens Table - Complete Schema
+
 ```sql
 CREATE TABLE refresh_tokens (
     -- Primary Key
@@ -575,11 +610,13 @@ CREATE INDEX idx_refresh_tokens_expiry_date ON refresh_tokens(expiry_date);
 ```
 
 **PostgreSQL Data Type Explanation:**
+
 - `VARCHAR(500)` - Large enough for JWT refresh tokens (typically 200-400 chars)
 
 ---
 
 ### 6. Alert Rules Table - Complete Schema
+
 ```sql
 CREATE TABLE alert_rules (
     -- Primary Key
@@ -619,6 +656,7 @@ CREATE TRIGGER update_alert_rules_updated_at BEFORE UPDATE
 ---
 
 ### 7. Transaction Patterns Table - Complete Schema
+
 ```sql
 CREATE TABLE transaction_patterns (
     -- Primary Key
@@ -654,6 +692,7 @@ CREATE INDEX idx_transaction_patterns_composite ON transaction_patterns(account_
 ## 📏 PostgreSQL Data Type Reference Guide
 
 ### Numeric Types
+
 | PostgreSQL Type | Size | Range | Use Case |
 |-----------------|------|-------|----------|
 | `SMALLINT` | 2 bytes | -32,768 to 32,767 | Small numbers |
@@ -665,6 +704,7 @@ CREATE INDEX idx_transaction_patterns_composite ON transaction_patterns(account_
 | `DOUBLE PRECISION` | 8 bytes | 15 decimal digits | Approximate (avoid for money) |
 
 ### String Types
+
 | PostgreSQL Type | Max Size | Use Case |
 |-----------------|----------|----------|
 | `VARCHAR(n)` | n chars | Usernames, names, codes |
@@ -672,6 +712,7 @@ CREATE INDEX idx_transaction_patterns_composite ON transaction_patterns(account_
 | `TEXT` | Unlimited | Descriptions, notes, long text |
 
 ### Date/Time Types
+
 | PostgreSQL Type | Format | Use Case |
 |-----------------|--------|----------|
 | `TIMESTAMP` | YYYY-MM-DD HH:MM:SS | Standard datetime |
@@ -681,6 +722,7 @@ CREATE INDEX idx_transaction_patterns_composite ON transaction_patterns(account_
 | `INTERVAL` | Duration | Time differences |
 
 ### PostgreSQL-Specific Types
+
 | Type | Description | Use Case |
 |------|-------------|----------|
 | `INET` | IP address | IPv4/IPv6 addresses |
@@ -712,29 +754,34 @@ CREATE INDEX idx_transaction_patterns_composite ON transaction_patterns(account_
 ### Record Size Calculations (PostgreSQL)
 
 **Users Table (per record):**
+
 - Fixed overhead: ~40 bytes (PostgreSQL tuple header)
 - Data: ~110 bytes
 - Variable (names, email): ~150 bytes
 - **Total: ~300 bytes per user**
 
 **Transactions Table (per record):**
+
 - Fixed overhead: ~40 bytes
 - Data: ~160 bytes
 - Variable (descriptions): ~200 bytes
 - **Total: ~400 bytes per transaction**
 
 **Alerts Table (per record):**
+
 - Fixed overhead: ~40 bytes
 - Data: ~110 bytes
 - Variable (notes): ~300 bytes
 - **Total: ~450 bytes per alert**
 
 ### Capacity Estimates (1 GB Database)
+
 - **Users**: ~3.3 million records
 - **Transactions**: ~2.5 million records
 - **Alerts**: ~2.2 million records
 
 ### Performance Benchmarks (PostgreSQL)
+
 - **Index Size**: ~15-20% of table size (PostgreSQL B-tree indexes)
 - **Query Speed**: <30ms for indexed queries
 - **Insert Speed**: ~15,000 records/second (bulk COPY)
@@ -745,6 +792,7 @@ CREATE INDEX idx_transaction_patterns_composite ON transaction_patterns(account_
 ## 🔧 PostgreSQL-Specific Optimization Tips
 
 ### Index Strategy
+
 ```sql
 -- Composite indexes for common queries
 CREATE INDEX idx_transaction_search 
@@ -765,6 +813,7 @@ ON transactions USING GIN(to_tsvector('english', description));
 ```
 
 ### Partitioning Strategy (for large datasets)
+
 ```sql
 -- Partition transactions by month (PostgreSQL 10+)
 CREATE TABLE transactions (
@@ -785,6 +834,7 @@ CREATE TABLE transactions_2024_12 PARTITION OF transactions
 ```
 
 ### PostgreSQL Performance Features
+
 ```sql
 -- VACUUM for maintaining table health
 VACUUM ANALYZE transactions;
@@ -823,6 +873,7 @@ REFRESH MATERIALIZED VIEW mv_transaction_stats;
 | GET | `/api/auth/profile` | Get current user profile | Yes |
 
 **Example Request - Login:**
+
 ```json
 POST /api/auth/login
 {
@@ -832,6 +883,7 @@ POST /api/auth/login
 ```
 
 **Example Response:**
+
 ```json
 {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
@@ -859,6 +911,7 @@ POST /api/auth/login
 | GET | `/api/transactions/stats` | Get transaction statistics | Yes |
 
 **Example Request - Create Transaction:**
+
 ```json
 POST /api/transactions
 {
@@ -874,6 +927,7 @@ POST /api/transactions
 ```
 
 **Example Response:**
+
 ```json
 {
     "id": 1,
@@ -906,6 +960,7 @@ POST /api/transactions
 | GET | `/api/alerts/critical` | Get critical alerts | Yes |
 
 **Example Request - Update Alert Status:**
+
 ```json
 PUT /api/alerts/5/status
 {
@@ -944,6 +999,7 @@ PUT /api/alerts/5/status
 ## ⚡ Features & Functionality
 
 ### 1. Transaction Processing
+
 - **Real-time Processing**: Transactions are processed and validated immediately
 - **Multi-currency Support**: Handle different currencies with conversion
 - **Batch Processing**: Import multiple transactions via CSV/Excel
@@ -951,44 +1007,53 @@ PUT /api/alerts/5/status
 - **Status Tracking**: Track transaction lifecycle from pending to completed
 
 ### 2. Alert Generation System
+
 **Automatic Alert Rules:**
 
 #### Rule 1: High-Value Transaction
+
 - **Trigger**: Transaction amount > $10,000
 - **Severity**: Medium to High (based on amount)
 - **Description**: "High-value transaction detected"
 
 #### Rule 2: Rapid Consecutive Transactions
+
 - **Trigger**: More than 5 transactions from same account within 1 hour
 - **Severity**: High
 - **Description**: "Unusual transaction frequency detected"
 
 #### Rule 3: Round Amount Pattern
+
 - **Trigger**: Multiple transactions with round amounts (e.g., $10,000, $5,000)
 - **Severity**: Medium
 - **Description**: "Suspicious round-amount pattern detected"
 
 #### Rule 4: Structuring Detection
+
 - **Trigger**: Multiple transactions just below reporting threshold ($9,999)
 - **Severity**: Critical
 - **Description**: "Potential structuring/smurfing detected"
 
 #### Rule 5: Dormant Account Activity
+
 - **Trigger**: Sudden large transaction from previously inactive account
 - **Severity**: High
 - **Description**: "Dormant account activity detected"
 
 #### Rule 6: Geographic Anomaly
+
 - **Trigger**: Transactions from unusual locations
 - **Severity**: Medium
 - **Description**: "Geographic anomaly detected"
 
 #### Rule 7: Velocity Check
+
 - **Trigger**: Cumulative transaction amount > $50,000 in 24 hours
 - **Severity**: Critical
 - **Description**: "High velocity transaction pattern detected"
 
 ### 3. Risk Scoring Algorithm
+
 ```
 Risk Score Calculation:
 Base Score = 0
@@ -1020,6 +1085,7 @@ Total Risk Score: 0-100
 ```
 
 ### 4. Dashboard Features
+
 - **Real-time Metrics**:
   - Total transactions today
   - Active alerts count
@@ -1041,6 +1107,7 @@ Total Risk Score: 0-100
   - Export data
 
 ### 5. Investigation Workflow
+
 1. **Alert Created**: System automatically generates alert
 2. **Assignment**: Admin/supervisor assigns to compliance officer
 3. **Investigation**: Officer reviews transaction details, adds notes
@@ -1053,6 +1120,7 @@ Total Risk Score: 0-100
 ## 🔐 Security Implementation
 
 ### 1. Authentication Flow
+
 ```
 User Login Request
       ↓
@@ -1070,6 +1138,7 @@ Backend Validates Token on Each Request
 ```
 
 ### 2. JWT Token Structure
+
 ```json
 {
   "header": {
@@ -1097,6 +1166,7 @@ Backend Validates Token on Each Request
 | **USER** | Create transactions, view own transactions |
 
 ### 4. Security Best Practices Implemented
+
 - ✅ Password hashing using BCrypt
 - ✅ JWT token-based authentication
 - ✅ HTTPS/TLS encryption (production)
@@ -1113,6 +1183,7 @@ Backend Validates Token on Each Request
 ## 📅 Implementation Roadmap
 
 ### Phase 1: Core Backend (Week 1-2)
+
 - ✅ Project setup with Spring Initializr
 - ✅ Database design and creation
 - ✅ Entity classes (User, Transaction, Alert)
@@ -1122,6 +1193,7 @@ Backend Validates Token on Each Request
 - ✅ Basic REST API controllers
 
 ### Phase 2: Business Logic (Week 3)
+
 - ✅ Alert generation engine
 - ✅ Risk scoring algorithm
 - ✅ Transaction validation rules
@@ -1130,6 +1202,7 @@ Backend Validates Token on Each Request
 - ✅ Unit tests
 
 ### Phase 3: Frontend Setup (Week 4)
+
 - ✅ Angular project setup
 - ✅ Authentication module (login/register)
 - ✅ Routing configuration
@@ -1138,6 +1211,7 @@ Backend Validates Token on Each Request
 - ✅ UI design with Angular Material
 
 ### Phase 4: Frontend Features (Week 5-6)
+
 - ✅ Dashboard with charts
 - ✅ Transaction management pages
 - ✅ Alert management pages
@@ -1147,6 +1221,7 @@ Backend Validates Token on Each Request
 - ✅ Form validation
 
 ### Phase 5: Advanced Features (Week 7)
+
 - ✅ Report generation
 - ✅ Export to PDF/Excel
 - ✅ Real-time notifications (WebSocket - optional)
@@ -1154,6 +1229,7 @@ Backend Validates Token on Each Request
 - ✅ Data visualization improvements
 
 ### Phase 6: Testing & Deployment (Week 8)
+
 - ✅ Integration testing
 - ✅ End-to-end testing
 - ✅ Performance optimization
@@ -1168,7 +1244,8 @@ Backend Validates Token on Each Request
 
 By building this project, you will demonstrate:
 
-### Backend Skills:
+### Backend Skills
+
 1. ✅ RESTful API design
 2. ✅ Spring Boot application development
 3. ✅ Spring Security & JWT authentication
@@ -1178,7 +1255,8 @@ By building this project, you will demonstrate:
 7. ✅ Exception handling
 8. ✅ Service layer architecture
 
-### Frontend Skills:
+### Frontend Skills
+
 1. ✅ Angular component architecture
 2. ✅ Reactive forms
 3. ✅ HTTP client and API integration
@@ -1187,7 +1265,8 @@ By building this project, you will demonstrate:
 6. ✅ Responsive design
 7. ✅ Authentication flow
 
-### Domain Knowledge:
+### Domain Knowledge
+
 1. ✅ Financial systems
 2. ✅ Compliance and AML concepts
 3. ✅ Fraud detection patterns
@@ -1197,14 +1276,16 @@ By building this project, you will demonstrate:
 
 ## 📚 Additional Resources
 
-### Documentation to Study:
-1. **Spring Boot**: https://spring.io/guides
-2. **Spring Security**: https://spring.io/guides/topicals/spring-security-architecture
-3. **Angular**: https://angular.dev/
-4. **JWT**: https://jwt.io/introduction
+### Documentation to Study
+
+1. **Spring Boot**: <https://spring.io/guides>
+2. **Spring Security**: <https://spring.io/guides/topicals/spring-security-architecture>
+3. **Angular**: <https://angular.dev/>
+4. **JWT**: <https://jwt.io/introduction>
 5. **AML Regulations**: Basic understanding of anti-money laundering
 
-### GitHub Repositories (for reference):
+### GitHub Repositories (for reference)
+
 - Spring Boot + JWT examples
 - Angular Material dashboard templates
 - Financial application examples

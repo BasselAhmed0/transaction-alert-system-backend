@@ -11,8 +11,8 @@ import lombok.Setter;
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Entity
 @Table(name = "transaction_patterns", indexes = {
-        @Index(name = "idx_pattern_account", columnList = "accountNumber"),
-        @Index(name = "idx_pattern_type", columnList = "patternType")
+        @Index(name = "idx_pattern_account", columnList = "account_number"),
+        @Index(name = "idx_pattern_type", columnList = "pattern_type")
 })
 public class TransactionPattern {
 
@@ -22,22 +22,24 @@ public class TransactionPattern {
     @EqualsAndHashCode.Include
     private Long id;
 
-    @Column(nullable = false, length = 50)
+    @Column(name = "account_number", nullable = false, length = 50)
     private String accountNumber;
 
-    @Column(nullable = false, length = 50)
+    @Column(name = "pattern_type", nullable = false, length = 50)
     private String patternType;
 
-    @Column(nullable = false)
+    @Column(name = "occurrence_count", nullable = false)
     private Integer occurrenceCount = 1;
 
+    @Column(name = "first_detected")
     private LocalDateTime firstDetected;
+    @Column(name = "last_detected")
     private LocalDateTime lastDetected;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "pattern_data", columnDefinition = "TEXT")
     private String patternData;
 
-    @Column(nullable = false)
+    @Column(name = "risk_level", nullable = false)
     private Integer riskLevel;
 
     @Column(name = "created_at", nullable = false, updatable = false)

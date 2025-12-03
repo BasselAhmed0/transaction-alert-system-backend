@@ -18,6 +18,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -30,6 +31,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Entity
+@Table(name = "alerts")
 public class Alert {
 
     @Id
@@ -54,7 +56,7 @@ public class Alert {
 
     @Column(nullable = false)
     private String description;
-    @Column(length = 100)
+    @Column(name = "rule_triggered", length = 100)
     private String ruleTrigger;
 
     @Enumerated(EnumType.STRING)
@@ -68,6 +70,7 @@ public class Alert {
     private String resolutionSummary;
 
     private LocalDateTime resolvedAt;
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
     @Column(name = "created_at", nullable = false, updatable = false)

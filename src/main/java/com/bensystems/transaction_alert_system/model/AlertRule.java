@@ -17,6 +17,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -28,6 +29,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Table(name = "alert_rules")
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class AlertRule {
 
@@ -44,7 +46,8 @@ public class AlertRule {
     private String description;
 
     @Enumerated(EnumType.STRING)
-    private AlertSeverity defaulSeverity;
+    @Column(name = "default_severity")
+    private AlertSeverity defaultSeverity;
 
     private Boolean isActive = true;
 
@@ -55,10 +58,11 @@ public class AlertRule {
     private Integer transactionCountThreshold;
 
     @Enumerated(EnumType.STRING)
-    private RuleType rulesType;
+    @Column(name = "rule_type")
+    private RuleType ruleType;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 10)
+    @Column(name = "priority", nullable = false, length = 10)
     private RulePriority priority = RulePriority.HIGH;
 
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -77,17 +81,3 @@ public class AlertRule {
         updatedAt = LocalDateTime.now();
     }
 }
-// AlertRule │
-// ├─────────────────────────────────────────────┤
-// │ PK: id BIGINT │
-// │ rule_name VARCHAR(100) UNIQUE NOT NULL │
-// │ description TEXT NOT NULL │
-// │ default_severity ENUM NOT NULL │
-// │ is_active BOOLEAN DEFAULT TRUE │
-// │ threshold_amount DECIMAL(15,2) │
-// │ time_window_minutes INT │
-// │ transaction_count_threshold INT │
-// │ rule_type VARCHAR(50) │
-// │ priority INT DEFAULT 1 │
-// │ created_at TIMESTAMP NOT NULL │
-// │ updated_at TIMESTAMP

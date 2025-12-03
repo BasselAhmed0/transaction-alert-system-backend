@@ -19,7 +19,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Entity
-@Table(name = "system_user") // "user" is a reserved keyword in many DBs
+@Table(name = "users") // plural, avoids reserved word and follows snake_case
 public class User {
 
     @Id

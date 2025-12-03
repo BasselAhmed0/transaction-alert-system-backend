@@ -16,6 +16,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -28,6 +29,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Entity
+@Table(name = "audit_logs")
 public class AuditLog {
 
     @Id
@@ -43,24 +45,25 @@ public class AuditLog {
     @Column(nullable = false, length = 100)
     private AuditAction action;
 
-    @Column(nullable = false, length = 50)
+    @Column(name = "entity_type", nullable = false, length = 50)
     private String entityType;
 
     private Long entityId;
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    @Column(length = 45)
+    @Column(name = "ip_address", length = 45)
     private String ipAddress;
 
-    @Column(length = 10)
+    @Column(name = "request_method", length = 10)
     private String requestMethod;
 
     @Column(columnDefinition = "TEXT")
     private String userAgent;
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "request_url", columnDefinition = "TEXT")
     private String requestUrl;
 
+    @Column(name = "status_code")
     private int statusCode;
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
