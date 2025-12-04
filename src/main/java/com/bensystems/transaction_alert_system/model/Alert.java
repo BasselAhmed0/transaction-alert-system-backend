@@ -37,6 +37,7 @@ public class Alert {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "alert_seq")
     @SequenceGenerator(name = "alert_seq", sequenceName = "alert_seq", allocationSize = 1)
+    @EqualsAndHashCode.Include
     private Long id;
 
     @ManyToOne
